@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+body {
+    background-color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+.h1-index {
+    font-family: "Tiny5 Duo", sans-serif;
+    font-size: 50px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.button-index {
+    display: block;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.lobby {
+    border: 3px solid #fff;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 70px;
+    margin-left: 70px;
+    margin-right: 70px;
+}
+
+.white {
+    color: white;
+}
+
+.L {
+    width: 100%;
+    height: 100%;
+}
+
+.button-index:hover {
+    transform: scale(1.02);
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+.ejemplos-avanzados {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+    color: white;
+    font-family: sans-serif;
+}
+
+/* TITULO PRINCIPAL */
+.ejemplos-avanzados h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #c77dff;
+    margin-bottom: 35px;
+    text-shadow: 0 0 12px #8a2be2;
+}
+
+/* TARJETAS */
+.ejemplo {
+    background: linear-gradient(
+        145deg,
+        #17121f,
+        #0b0b10
+    );
+
+    border: 1px solid #7136a8;
+    border-radius: 15px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+
+    box-shadow: 0 0 12px #5e258b33;
+
+    transition: 0.3s ease;
+}
+
+/* EFECTO HOVER */
+.ejemplo:hover {
+    transform: translateY(-5px);
+    border-color: #c77dff;
+
+    box-shadow:
+        0 0 10px #a855f7,
+        0 0 25px #7e22ce55;
+}
+
+/* TITULOS DE CADA EJEMPLO */
+.ejemplo h3 {
+    color: #d8a4ff;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* OPERACIONES MATEMATICAS */
+.ejemplo p {
+    color: #d1d1d1;
+    font-size: 17px;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* RESULTADOS */
+.ejemplo strong {
+    display: inline-block;
+
+    margin-top: 15px;
+    padding: 12px 20px;
+
+    background: #7026a8;
+    color: white;
+
+    border-radius: 8px;
+    font-size: 17px;
+
+    box-shadow: 0 0 12px #a855f766;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+
+    .ejemplos-avanzados {
+        width: 94%;
+    }
+
+    .ejemplos-avanzados h2 {
+        font-size: 25px;
+    }
+
+    .ejemplo {
+        padding: 18px;
+    }
+
+    .ejemplo p {
+        font-size: 15px;
+    }
+}
+
+
+
+/* CONTENEDOR */
+.informacion-pemdas {
+    width: 85%;
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 35px;
+
+    background: linear-gradient(
+        145deg,
+        #15121d,
+        #09090e
+    );
+
+    border: 1px solid #7136a8;
+    border-radius: 18px;
+
+    color: white;
+    font-family: sans-serif;
+
+    box-shadow: 0 0 20px #7825a822;
+}
+
+/* TITULO PRINCIPAL */
+.info-titulo {
+    color: #c77dff;
+    font-size: 35px;
+    margin-bottom: 25px;
+
+    text-shadow: 0 0 12px #8a2be255;
+}
+
+/* SUBTITULOS */
+.info-subtitulo {
+    color: #d8a4ff;
+    font-size: 23px;
+    margin-top: 35px;
+    margin-bottom: 15px;
+
+    border-left: 4px solid #a855f7;
+    padding-left: 12px;
+}
+
+/* PARRAFOS */
+.info-texto {
+    color: #c8c5ce;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+/* LISTA */
+.lista-pemdas {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+/* ELEMENTOS DE LA LISTA */
+.lista-pemdas li {
+    background: #1d1728;
+    border: 1px solid #38244c;
+    border-radius: 10px;
+
+    padding: 16px;
+    margin-bottom: 12px;
+
+    color: #c8c5ce;
+    font-size: 16px;
+    line-height: 1.6;
+
+    transition: 0.3s ease;
+}
+
+/* PALABRAS IMPORTANTES */
+.lista-pemdas strong {
+    color: #d8a4ff;
+}
+
+/* EFECTO HOVER */
+.lista-pemdas li:hover {
+    transform: translateX(6px);
+    border-color: #a855f7;
+
+    box-shadow: 0 0 12px #a855f733;
+}
+
+/* MENSAJE FINAL */
+.info-final {
+    margin-top: 40px;
+    padding: 20px;
+
+    border: 1px solid #7136a8;
+    border-radius: 12px;
+
+    background: #1d1728;
+    text-align: center;
+
+    font-size: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+
+    .informacion-pemdas {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .info-titulo {
+        font-size: 27px;
+    }
+
+    .info-subtitulo {
+        font-size: 20px;
+    }
+
+    .info-texto,
+    .lista-pemdas li {
+        font-size: 15px;
+    }
+}

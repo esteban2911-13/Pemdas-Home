@@ -1,0 +1,724 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minijuegos PEMDAS HOME</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 18px;
+    font-family: Arial, sans-serif;
+    background: #0b0911;
+    color: white;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    color: #ffbd45;
+    font-size: 38px;
+    text-shadow: 0 0 15px #ff9900;
+}
+
+header p {
+    color: #bdb5c9;
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+}
+
+.tarjeta {
+    background: linear-gradient(145deg, #21192d, #120f19);
+    border: 1px solid #55406c;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: #ffbd45;
+    box-shadow: 0 0 18px #ff990044;
+}
+
+.tarjeta .emoji {
+    font-size: 38px;
+}
+
+.tarjeta h3 {
+    color: #ffbd45;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    color: #c7bfd1;
+    font-size: 14px;
+    min-height: 40px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.boton-jugar {
+    width: 100%;
+    background: linear-gradient(90deg, #bd7418, #ffbd45);
+    color: #1b1205;
+}
+
+button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 14px #ffbd4588;
+}
+
+#zona-juego {
+    display: none;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 28px;
+    background: #191322;
+    border: 1px solid #a36b2d;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #ff990022;
+    text-align: center;
+}
+
+#zona-juego h2 {
+    color: #ffbd45;
+}
+
+#pregunta {
+    font-size: 25px;
+    color: white;
+    margin: 28px 0;
+    font-weight: bold;
+}
+
+#instruccion {
+    color: #c9bdd8;
+}
+
+#respuesta {
+    width: 100%;
+    max-width: 300px;
+    padding: 14px;
+    background: #0d0a13;
+    border: 1px solid #9a6cbb;
+    border-radius: 9px;
+    color: white;
+    font-size: 19px;
+    text-align: center;
+    outline: none;
+    margin: 10px 0 18px;
+}
+
+#respuesta:focus {
+    border-color: #ffbd45;
+    box-shadow: 0 0 10px #ffbd4566;
+}
+
+.boton-comprobar {
+    background: #ffbd45;
+    color: #211505;
+}
+
+#mensaje {
+    min-height: 35px;
+    margin: 18px 0;
+    font-weight: bold;
+}
+
+#estadisticas {
+    color: #c7bfd1;
+    margin: 15px 0;
+}
+
+#boton-siguiente {
+    display: none;
+    background: #8052ae;
+    color: white;
+}
+
+#boton-volver {
+    display: block;
+    margin: 25px auto 0;
+    background: #393044;
+    color: white;
+}
+
+#resultado-final {
+    font-size: 19px;
+    color: #ffbd45;
+    line-height: 1.8;
+}
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 29px;
+    }
+
+    #zona-juego {
+        padding: 20px 14px;
+    }
+
+    #pregunta {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<header>
+    <h1>🎮 PEMDAS ARCADE</h1>
+    <p>¡Entrena tu mente y demuestra cuánto sabes de PEMDAS!</p>
+</header>
+
+<main>
+
+<div class="catalogo" id="catalogo"></div>
+
+<section id="zona-juego">
+
+    <h2 id="titulo-juego"></h2>
+
+    <p id="instruccion"></p>
+
+    <div id="estadisticas"></div>
+
+    <div id="pregunta"></div>
+
+    <input
+        type="text"
+        id="respuesta"
+        placeholder="Escribe tu respuesta"
+        autocomplete="off"
+    >
+
+    <br>
+
+    <button class="boton-comprobar" id="boton-comprobar">
+        Comprobar respuesta
+    </button>
+
+    <div id="mensaje"></div>
+
+    <button id="boton-siguiente">
+        Siguiente reto →
+    </button>
+
+    <div id="resultado-final"></div>
+
+    <button id="boton-volver">
+        Volver a los minijuegos
+    </button>
+
+</section>
+
+</main>
+</div>
+
+<script>
+
+// ==================================
+// CONFIGURACIÓN DE LOS MINIJUEGOS
+// ==================================
+
+const juegos = [
+
+
+{
+    nombre: "Speed PEMDAS",
+    emoji: "⏱️",
+    descripcion: "¿Cuántas operaciones puedes resolver en 2 minutos?",
+    instruccion: "¡Tienes 120 segundos! Resuelve tantas operaciones como puedas.",
+    tiempo: 120,
+    preguntas: [
+        ["5 + 3 × 4", "17"],
+        ["(12 - 4) × 2", "16"],
+        ["3² + 7", "16"],
+        ["30 ÷ 5 + 8", "14"],
+        ["6 × (4 + 2)", "36"],
+        ["20 - 3 × 4", "8"],
+        ["2³ + 5", "13"],
+        ["(15 + 5) ÷ 4", "5"],
+        ["7² - 40", "9"],
+        ["36 ÷ 6 × 3", "18"],
+        ["4 × 5 - 3²", "11"],
+        ["(8 + 4) × 2", "24"],
+        ["50 ÷ 5 + 6", "16"],
+        ["5² - 3 × 4", "13"],
+        ["(18 - 6) ÷ 3", "4"]
+    ]
+},
+
+
+{
+    nombre: "Reto relámpago",
+    emoji: "⚡",
+    descripcion: "Resuelve 5 operaciones antes de que termine el tiempo.",
+    instruccion: "¡Tienes 30 segundos! Resuelve lo más rápido posible.",
+    tiempo: 30,
+    preguntas: [
+        ["8 + 3 × 4", "20"],
+        ["(12 - 4) ÷ 2 + 5", "9"],
+        ["18 ÷ 3 + 2²", "10"],
+        ["7 + 2 × (6 - 3)", "13"],
+        ["30 - 12 ÷ 3 × 2", "22"]
+    ]
+},
+
+{
+    nombre: "Desafío de potencias",
+    emoji: "🔥",
+    descripcion: "Demuestra que dominas los exponentes.",
+    instruccion: "¡Recuerda resolver las potencias antes de sumar o restar!",
+    preguntas: [
+        ["3² + 4", "13"],
+        ["2³ × 2", "16"],
+        ["(5 - 2)² + 1", "10"],
+        ["20 - 2³", "12"],
+        ["2² + 3²", "13"]
+    ]
+},
+
+{
+    nombre: "Paréntesis explosivos",
+    emoji: "💥",
+    descripcion: "Resuelve operaciones con paréntesis.",
+    instruccion: "¡Los paréntesis son tu primera prioridad!",
+    preguntas: [
+        ["4 × (3 + 2) - 6", "14"],
+        ["24 ÷ (2 + 4) + 7", "11"],
+        ["3 × (8 - 5) + 2", "11"],
+        ["40 - (6 + 4) × 3", "10"],
+        ["(18 ÷ 3) × (2 + 1)", "18"]
+    ]
+},
+
+{
+    nombre: "El resultado perdido",
+    emoji: "🔍",
+    descripcion: "Encuentra el número que falta.",
+    instruccion: "Escribe el número que debe reemplazar el símbolo □.",
+    preguntas: [
+        ["5 + □ × 3 = 20", "5"],
+        ["(□ + 2) × 3 = 18", "4"],
+        ["24 ÷ (□ + 2) = 4", "4"],
+        ["3² + □ = 14", "5"],
+        ["30 - □ ÷ 2 = 20", "20"]
+    ]
+},
+
+{
+    nombre: "Verdadero o falso",
+    emoji: "🧠",
+    descripcion: "Decide si los resultados son correctos.",
+    instruccion: "Escribe V para verdadero o F para falso.",
+    preguntas: [
+        ["6 + 2 × 3 = 24", "F"],
+        ["(8 - 2)² = 36", "V"],
+        ["18 ÷ 3 + 4 = 10", "V"],
+        ["5 × (3 + 1) = 20", "V"],
+        ["20 - 4 × 3 = 8", "V"]
+    ]
+},
+
+{
+    nombre: "Escalera matemática",
+    emoji: "🪜",
+    descripcion: "Supera niveles de dificultad creciente.",
+    instruccion: "¡Cada operación aumenta un poco su dificultad!",
+    preguntas: [
+        ["5 + 3 × 2", "11"],
+        ["(12 - 4)² ÷ 8", "8"],
+        ["3² + 4 × 2", "17"],
+        ["40 ÷ (3 + 2) + 6", "14"],
+        ["2 × (5² - 15) ÷ 2", "10"]
+    ]
+},
+
+{
+    nombre: "Combo PEMDAS",
+    emoji: "🎯",
+    descripcion: "Consigue una racha de respuestas correctas.",
+    instruccion: "¡Intenta acertar las cinco operaciones seguidas!",
+    preguntas: [
+        ["4 + 6 × 2", "16"],
+        ["(9 - 3)² ÷ 4", "9"],
+        ["30 ÷ 5 + 2³", "14"],
+        ["7 × 3 - 4²", "5"],
+        ["(8 + 4) ÷ 3 + 5", "9"]
+    ]
+},
+
+{
+    nombre: "Cazador de errores",
+    emoji: "🕵️",
+    descripcion: "Encuentra el resultado correcto de cada operación.",
+    instruccion: "Alguien se equivocó al resolver estas operaciones. Escribe el resultado correcto.",
+    preguntas: [
+        ["6 + 3 × 4 = 36. ¿Resultado correcto?", "18"],
+        ["(10 - 4)² = 12. ¿Resultado correcto?", "36"],
+        ["20 ÷ 5 + 6 = 2. ¿Resultado correcto?", "10"],
+        ["5 × (2 + 3) = 15. ¿Resultado correcto?", "25"],
+        ["18 - 2² × 3 = 48. ¿Resultado correcto?", "6"]
+    ]
+},
+
+{
+    nombre: "Supervivencia matemática",
+    emoji: "❤️",
+    descripcion: "Tienes dos oportunidades. ¡No falles!",
+    vidas: 2,
+    instruccion: "¡Cuidado! Solo tienes dos vidas para completar el desafío.",
+    preguntas: [
+        ["9 + 2 × 5", "19"],
+        ["(7 + 3) ÷ 2", "5"],
+        ["4² - 3 × 4", "4"],
+        ["36 ÷ 6 + 2²", "10"],
+        ["(5 × 4) - 3²", "11"]
+    ]
+},
+
+{
+    nombre: "Jefe final",
+    emoji: "👑",
+    descripcion: "Enfréntate a las operaciones más difíciles.",
+    instruccion: "¡Este es el desafío final! Aplica correctamente PEMDAS.",
+    preguntas: [
+        ["3 × (4² - 6) ÷ 2", "15"],
+        ["48 ÷ (2 × 3) + 5²", "33"],
+        ["2 × [3² + (8 - 5)²]", "36"],
+        ["100 - 4 × (6² - 30)", "76"],
+        ["(24 ÷ 3)² - 5 × 6", "34"]
+    ]
+}
+
+];
+
+// ==================================
+// CREAR LOS BOTONES DE LOS JUEGOS
+// ==================================
+
+const catalogo = document.getElementById("catalogo");
+
+juegos.forEach((juego, indice) => {
+
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "tarjeta";
+
+    const emoji = document.createElement("div");
+    emoji.className = "emoji";
+    emoji.textContent = juego.emoji;
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = juego.nombre;
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent = juego.descripcion;
+
+    const boton = document.createElement("button");
+    boton.className = "boton-jugar";
+    boton.textContent = "Jugar ahora";
+
+    boton.addEventListener("click", () => iniciarJuego(indice));
+
+    tarjeta.append(emoji, titulo, descripcion, boton);
+    catalogo.appendChild(tarjeta);
+
+});
+
+// ==================================
+// VARIABLES DEL JUEGO
+// ==================================
+
+const zonaJuego = document.getElementById("zona-juego");
+const tituloJuego = document.getElementById("titulo-juego");
+const instruccion = document.getElementById("instruccion");
+const pregunta = document.getElementById("pregunta");
+const respuesta = document.getElementById("respuesta");
+const mensaje = document.getElementById("mensaje");
+const estadisticas = document.getElementById("estadisticas");
+const botonComprobar = document.getElementById("boton-comprobar");
+const botonSiguiente = document.getElementById("boton-siguiente");
+const botonVolver = document.getElementById("boton-volver");
+const resultadoFinal = document.getElementById("resultado-final");
+
+let juegoActual;
+let indicePregunta = 0;
+let puntos = 0;
+let vidas = 0;
+let respondido = false;
+let tiempoRestante = 0;
+let temporizador = null;
+
+// ==================================
+// INICIAR JUEGO
+// ==================================
+
+function iniciarJuego(indice) {
+
+    clearInterval(temporizador);
+
+    juegoActual = juegos[indice];
+    indicePregunta = 0;
+    puntos = 0;
+    vidas = juegoActual.vidas || 0;
+    respondido = false;
+    tiempoRestante = juegoActual.tiempo || 0;
+
+    catalogo.style.display = "none";
+    zonaJuego.style.display = "block";
+
+    tituloJuego.textContent = juegoActual.emoji + " " + juegoActual.nombre;
+    instruccion.textContent = juegoActual.instruccion;
+
+    resultadoFinal.textContent = "";
+
+    botonVolver.style.display = "block";
+
+    if (juegoActual.tiempo) {
+        temporizador = setInterval(() => {
+            tiempoRestante--;
+            actualizarEstadisticas();
+
+            if (tiempoRestante <= 0) {
+                finalizarJuego("¡Se acabó el tiempo!");
+            }
+        }, 1000);
+    }
+
+    mostrarPregunta();
+}
+
+// ==================================
+// MOSTRAR PREGUNTA
+// ==================================
+
+function mostrarPregunta() {
+
+    if (indicePregunta >= juegoActual.preguntas.length) {
+        finalizarJuego("¡Has completado el desafío!");
+        return;
+    }
+
+    respondido = false;
+
+    const datos = juegoActual.preguntas[indicePregunta];
+
+    pregunta.textContent = datos[0];
+
+    respuesta.value = "";
+    respuesta.disabled = false;
+    respuesta.focus();
+
+    mensaje.textContent = "";
+
+    botonComprobar.style.display = "inline-block";
+    botonSiguiente.style.display = "none";
+
+    actualizarEstadisticas();
+}
+
+// ==================================
+// ACTUALIZAR ESTADÍSTICAS
+// ==================================
+
+function actualizarEstadisticas() {
+
+    let texto = `Reto ${indicePregunta + 1} de ${juegoActual.preguntas.length}
+                 | Puntos: ${puntos}`;
+
+    if (juegoActual.tiempo) {
+        texto += ` | Tiempo: ${tiempoRestante}s`;
+    }
+
+    if (juegoActual.vidas) {
+        texto += ` | Vidas: ${vidas}`;
+    }
+
+    estadisticas.textContent = texto;
+}
+
+// ==================================
+// COMPROBAR RESPUESTA
+// ==================================
+
+function comprobarRespuesta() {
+
+    if (respondido) return;
+
+    const valorUsuario = respuesta.value.trim().toUpperCase();
+
+    if (valorUsuario === "") {
+        mensaje.textContent = "¡Escribe una respuesta primero!";
+        mensaje.style.color = "#ffbd45";
+        return;
+    }
+
+    const respuestaCorrecta =
+        juegoActual.preguntas[indicePregunta][1];
+
+    respondido = true;
+    respuesta.disabled = true;
+
+    if (valorUsuario === respuestaCorrecta) {
+
+        puntos += 10;
+
+        mensaje.textContent = "¡Correcto! +10 puntos 🎉";
+        mensaje.style.color = "#5ce69a";
+
+    } else {
+
+        mensaje.textContent =
+            `¡Incorrecto! La respuesta era ${respuestaCorrecta}.`;
+
+        mensaje.style.color = "#ff7777";
+
+        if (juegoActual.vidas) {
+            vidas--;
+        }
+    }
+
+    botonComprobar.style.display = "none";
+
+    actualizarEstadisticas();
+
+    if (juegoActual.vidas && vidas <= 0) {
+        botonSiguiente.style.display = "none";
+
+        setTimeout(() => {
+            finalizarJuego("¡Te quedaste sin vidas!");
+        }, 900);
+
+        return;
+    }
+
+    botonSiguiente.style.display = "inline-block";
+}
+
+// ==================================
+// SIGUIENTE PREGUNTA
+// ==================================
+
+
+function siguientePregunta() {
+
+    if (juegoActual.nombre === "Speed PEMDAS") {
+
+        const nuevasPreguntas = [
+            ["9 + 4 × 3", "21"],
+            ["(10 - 2) × 3", "24"],
+            ["2³ + 9", "17"],
+            ["40 ÷ 5 + 6", "14"],
+            ["5 × (7 - 3)", "20"],
+            ["30 - 2 × 8", "14"],
+            ["6² - 20", "16"],
+            ["(16 + 8) ÷ 4", "6"],
+            ["3 × 5 + 2²", "19"],
+            ["48 ÷ 6 + 7", "15"]
+        ];
+
+        juegoActual.preguntas.push(
+            nuevasPreguntas[
+                Math.floor(Math.random() * nuevasPreguntas.length)
+            ]
+        );
+    }
+
+    indicePregunta++;
+    mostrarPregunta();
+}
+
+
+// ==================================
+// FINALIZAR JUEGO
+// ==================================
+
+function finalizarJuego(mensajeFinal) {
+
+    clearInterval(temporizador);
+
+    respondido = true;
+
+    pregunta.textContent = "🏆";
+    respuesta.style.display = "none";
+    botonComprobar.style.display = "none";
+    botonSiguiente.style.display = "none";
+
+    estadisticas.textContent = `Puntuación final: ${puntos} puntos`;
+
+    resultadoFinal.textContent =
+        `${mensajeFinal} ¡Obtuviste ${puntos} puntos!`;
+
+}
+
+// ==================================
+// VOLVER AL MENÚ
+// ==================================
+
+botonVolver.addEventListener("click", () => {
+
+    clearInterval(temporizador);
+
+    zonaJuego.style.display = "none";
+    catalogo.style.display = "grid";
+
+    respuesta.style.display = "inline-block";
+    respuesta.disabled = false;
+
+    resultadoFinal.textContent = "";
+
+});
+
+// ==================================
+// BOTONES Y TECLADO
+// ==================================
+
+botonComprobar.addEventListener("click", comprobarRespuesta);
+
+botonSiguiente.addEventListener("click", siguientePregunta);
+
+respuesta.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        if (respondido) {
+            siguientePregunta();
+        } else {
+            comprobarRespuesta();
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

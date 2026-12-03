@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Cd.css">
+    <title>Pemdas Home - Distance into cordenates</title>
+</head>
+<body>
+    <h1 class="h1-index">Pemdas Home - Distance into cordenates</h1>
+    <nav>
+        <a class="button-index" href="index.html">
+            <section class="lobby">
+                <img class="white L" src="img/Lobby.png" alt="Imagen de Information.">
+            </section>
+            
+        </a>
+        
+
+<section class="calculadora-coordenadas">
+
+    <h2>Calculadora de distancias</h2>
+
+    <p class="descripcion">
+        Introduce el nombre y las coordenadas de dos objetos
+        para calcular la distancia entre ellos.
+    </p>
+
+    <form id="formulario-distancia">
+
+        <div class="objeto">
+            <h3>Primer objeto</h3>
+
+            <label for="nombre1">Nombre del objeto</label>
+            <input type="text" id="nombre1" placeholder="Ej: Casa" required>
+
+            <label for="x1">Coordenada X</label>
+            <input type="number" id="x1" step="any" placeholder="Ej: 2" required>
+
+            <label for="y1">Coordenada Y</label>
+            <input type="number" id="y1" step="any" placeholder="Ej: 3" required>
+        </div>
+
+        <div class="objeto">
+            <h3>Segundo objeto</h3>
+
+            <label for="nombre2">Nombre del objeto</label>
+            <input type="text" id="nombre2" placeholder="Ej: Escuela" required>
+
+            <label for="x2">Coordenada X</label>
+            <input type="number" id="x2" step="any" placeholder="Ej: 5" required>
+
+            <label for="y2">Coordenada Y</label>
+            <input type="number" id="y2" step="any" placeholder="Ej: 7" required>
+        </div>
+
+        <button type="submit" class="calcular-btn">
+            Calcular distancia
+        </button>
+
+    </form>
+
+    <div id="resultado-distancia" class="resultado-distancia" aria-live="polite"></div>
+
+</section>
+    <script src="Cd.js" defer></script>
+</body>

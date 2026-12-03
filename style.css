@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiny5+Duo:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+body {
+    background-color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+footer {
+    margin-top: 60px;
+    background-color: #292929;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.IOP {
+    border: 3px solid #fff;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.CD {
+    border: 3px solid #fff;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+
+.MJ {
+    border: 3px solid #fff;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.p-index {
+    font-family: "VT323", monospace;
+    font-size: 25px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.h1-index {
+    font-family: "Tiny5 Duo", sans-serif;
+    font-size: 50px;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.white {
+    color: white;
+}
+
+.button-index {
+    display: block;
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+}
+
+.button-index:hover {
+    transform: scale(1.02);
+}
+
+.I {
+    width: 100%;
+    height: 100%;
+}
+
+.logo-p-home {
+    color: white;
+    text-align: center;
+    margin-top: 30px;
+    width: 100%;
+    height: 100%;
+
+}
+
+.p-index2 {
+    font-family: "VT323", monospace;
+    font-size: 25px;
+    color: #fff;
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+.mascota img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Cubrimos las pupilas originales */
+.eye-cover {
+    position: absolute;
+    width: 8.5%;
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.eye-cover.left {
+    left: 21.5%;
+    top: 18%;
+}
+
+.eye-cover.right {
+    left: 82%;
+    top: 18%;
+}
+
+/* Nuevas pupilas */
+.pupil {
+    position: absolute;
+    width: 6.5%;
+    aspect-ratio: 1;
+    background: #050505;
+    border-radius: 50%;
+    left: 21.5%;
+    top: 18%;
+    transform: translate(
+        calc(-50% + var(--dx, 0px)),
+        calc(-50% + var(--dy, 0px))
+    );
+    transition: transform 80ms ease-out;
+    pointer-events: none;
+}
+
+/* Segunda pupila */
+.pupil.right {
+    left: 82%;
+}
+
+/* Brillo de los ojos */
+.pupil::after {
+    content: "";
+    position: absolute;
+    width: 24%;
+    height: 24%;
+    background: white;
+    border-radius: 50%;
+    top: 18%;
+    left: 22%;
+}
+
+.titulo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    font-size: 40px;
+    color: white;
+    white-space: nowrap;
+}
+
+.titulo .mascota {
+    position: relative;
+
+    width: 75px;
+    height: auto;
+    aspect-ratio: 1024 / 693;
+
+    flex: 0 0 75px;
+    max-width: 75px;
+}
+
+.titulo .mascota img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}

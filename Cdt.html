@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Cdt.css">
+    <title>Pemdas Home - Distance into times</title>
+</head>
+<body>
+    <h1 class="h1-index">Pemdas Home - Distance into times</h1>
+    <nav>
+        <a class="button-index" href="index.html">
+            <section class="lobby">
+                <img class="white L" src="img/Lobby.png" alt="Imagen de Information.">
+            </section>
+            
+        </a>
+    </nav>
+
+
+<section class="calculadora-tiempos">
+
+    <h2>Calculadora de distancia entre tiempos</h2>
+
+    <p class="descripcion-tiempo">
+        Introduce dos fechas y horas para descubrir cuánto
+        tiempo existe entre ellas.
+    </p>
+
+    <form id="formulario-tiempos">
+
+        <div class="evento-tiempo">
+            <h3>Primer evento</h3>
+
+            <label for="evento1">Nombre del evento</label>
+            <input
+                type="text"
+                id="evento1"
+                placeholder="Ej: Inicio de vacaciones"
+                required
+            >
+
+            <label for="fecha1">Fecha y hora</label>
+            <input
+                type="datetime-local"
+                id="fecha1"
+                required
+            >
+        </div>
+
+        <div class="evento-tiempo">
+            <h3>Segundo evento</h3>
+
+            <label for="evento2">Nombre del evento</label>
+            <input
+                type="text"
+                id="evento2"
+                placeholder="Ej: Regreso a clases"
+                required
+            >
+
+            <label for="fecha2">Fecha y hora</label>
+            <input
+                type="datetime-local"
+                id="fecha2"
+                required
+            >
+        </div>
+
+        <button type="submit" class="calcular-tiempo-btn">
+            Calcular distancia
+        </button>
+
+    </form>
+
+    <div
+        id="resultado-tiempo"
+        class="resultado-tiempo"
+        aria-live="polite"
+    ></div>
+
+</section>
+
+
+
+<script src="Cdt.js"></script>
+</body>
